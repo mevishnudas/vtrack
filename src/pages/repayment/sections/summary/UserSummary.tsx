@@ -4,7 +4,9 @@ import { FaRegUser } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { fetchRequest } from "../../../../services/Fetch";
 import Skeleton from 'react-loading-skeleton';
-import { IoIosClose } from "react-icons/io";
+import { IoIosClose,IoIosFunnel } from "react-icons/io";
+import ReactMarkdown from "react-markdown";
+import { formatDate02 } from "../../../../utils/DateFormat";
 
 type UserSummaryProps = {
     userInfo:any[],
@@ -13,6 +15,10 @@ type UserSummaryProps = {
 const UserSummary = ({userInfo,clearSelection}:UserSummaryProps) =>{
     const [userSummaryInfo,setUserSummaryInfo] = useState();
     const [loading,setLoading] = useState(false);
+    const [upcomingPayments,setUpcomingPayments] = useState({
+        "repayments":[],
+        "emi":[]
+    });
 
     type SummaryCardsProps = {
         title:String,
@@ -154,9 +160,56 @@ const UserSummary = ({userInfo,clearSelection}:UserSummaryProps) =>{
     }
 
     
+    // const upcoming_repayments = `
+    // Card : **27,546**  
+    // Customer : **John**
+
+    // Status : **Active**
+    // `;
+
+    const loadUpcomingPayments = async (id:Number) =>{
+        // alert(id);
+        setUpcomingPayments({
+            "repayments":[],
+            "emi":[]
+        });
+        let response = await fetchRequest({
+            "auth":true,
+            "method":"POST",
+            "path":"repayment/overall/upcoming",
+            "body":{
+                "user_id":id,
+                "start_date":"2026-09-01",
+                "end_date":"2026-09-20"
+            }
+        });
+        
+        if (response?.request){
+            let data = response?.data?.data;
+
+            // console.log(data?.repayments)
+            // let repayments = data?.repayments;
+            // Object.keys(repayments).forEach(key => {
+            //     console.log(key, repayments[key]);
+            // });
+
+            // console.log(test);
+            // let repayments = [];
+            // data?.repayments.forEach(element => {
+            //     console.log(element)
+            // });
+            setUpcomingPayments({
+                "repayments":data?.repayments,
+                "emi":[]
+            });
+        }
+        // console.log(response);
+    }
 
     useEffect(()=>{
         loadUserSummary(userInfo?.id);
+        loadUpcomingPayments(userInfo?.id);
+
     },[userInfo]);
 
     return(
@@ -183,6 +236,59 @@ const UserSummary = ({userInfo,clearSelection}:UserSummaryProps) =>{
             {!loading&&(
                 <p className="text-right px-2 py-1">Grand Total : <label className="font-bold">₹{Number(userSummaryInfo?.grand_total).toLocaleString("en-IN")}</label></p>
             )}
+
+
+            <div>
+                <div className="flex justify-between border-b-1 border-b-gray-800 p-2">
+                    <h1 className="font-bold">Upcoming Payments</h1>
+                    <div className="flex gap-2">
+                        <input type="date" className="border-1 border-slate-600 rounded-sm px-2 bg-slate-800 [&::-webkit-calendar-picker-indicator]:invert-[80%]"/>
+                        <input type="date" className="border-1 border-slate-600 rounded-sm px-2 bg-slate-800 [&::-webkit-calendar-picker-indicator]:invert-[80%]"/>
+                        <button className="bg-blue-700 active:bg-blue-900 disabled:bg-blue-900 text-amber-50 px-2 py-1 rounded-sm cursor-pointer"><IoIosFunnel/></button>
+                    </div>
+                </div>
+                <div className="grid grid-cols-2">
+                    <div className="col-span-1 p-2">
+                        {upcomingPayments?.repayments&&(
+
+                            Object.keys(upcomingPayments?.repayments).map(key => (<>
+                                <div key={key}>
+                                    {upcomingPayments?.repayments[key].map((row,index)=>(
+                                        <>
+                                        Card : <b>{Number(row).toLocaleString("en-IN")}</b><br />
+                                        </>
+                                    ))}
+                                  Payment Date : <b>{formatDate02(key)}</b>
+                                </div>
+                                <br/>
+                                </>
+                            ))
+
+                        )}
+                        
+                        {/* <br/>
+                        <div>
+                            Card : <b>5,546</b><br />
+                            Card : <b>3,221</b><br/>
+                            Payment Date : <b>Sep 28</b>
+                        </div> */}
+                        {/* Repayments Ends */}
+                    </div>
+                    <div className="col-span-1 border-l-1 border-l-gray-800 p-2">
+                        {/* EMI */}
+                        <div>
+                            EMI(1/3) : Rs.789 <em>(inc.pr.fee)</em><br/>
+                            Payment Date : <b>Sep 28</b>
+                        </div>
+                        <br/>
+                        <div>
+                            EMI(1/3) : Rs.789 <em>(inc.pr.fee)</em><br/>
+                            Payment Date : <b>Sep 28</b>
+                        </div>
+                        {/* EMI Ends*/}
+                    </div>
+                </div>
+            </div>
         </div>
         </>
     );

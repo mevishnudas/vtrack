@@ -113,8 +113,8 @@ const OverallSummary = ({loadingOverallSummary,overallSummaryList,loadUserSummar
                     {payments.map((payment, index) => (
 
                         <div
-                            key={payment.name}
-                            onClick={()=>loadUserSummary(payment.id)}
+                            key={payment.id}
+                            onClick={()=>loadUserSummary(payment.id,payment.name)}
                             
                             className="
                                 cursor-pointer

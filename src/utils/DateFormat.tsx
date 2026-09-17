@@ -8,4 +8,12 @@ const formatDate = (dateValue:Date) => {
   return `${day}-${month}-${year}`;
 }
 
-export {formatDate};
+function formatDate02(dateStr:Date) {
+  const date = new Date(dateStr);
+  const options = { month: 'short', day: '2-digit' };
+  const monthDay = date.toLocaleDateString('en-US', options); // "Sep 04"
+  const year = date.getFullYear();
+  return `${monthDay}-${year}`; // "Sep 04-2026"
+}
+
+export {formatDate,formatDate02};
