@@ -1,5 +1,5 @@
-import { useEffect,useState,useRef } from "react";
-import { MdOutlineMenu } from "react-icons/md";
+﻿import { useEffect,useState,useRef } from "react";
+import { MdOutlineMenu, MdOutlineSpeakerNotes } from "react-icons/md";
 import { CiSettings } from "react-icons/ci";
 import { IoIosLogOut } from "react-icons/io";
 import { MdAccountCircle } from "react-icons/md";
@@ -8,10 +8,13 @@ import {reLogin} from "../../services/Fetch";
 
 //Components
 import SideBar from "./SideBar";
+import Notes from "./Notes";
+
 const Head = () =>{
-    
+
     const [sideBarShow,setSideBarShow] = useState(false);
     const [settingsMenu,setSettingsMenu] = useState(false);
+    const [notesMenu,setNotesMenu] = useState(false);
     // const menuRef = useRef(null);
     const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -19,8 +22,10 @@ const Head = () =>{
         //console.log(event.target);
         if ( menuRef.current &&
             event.target instanceof Node &&
+            event.target.isConnected &&
             !menuRef.current.contains(event.target)) {
             setSettingsMenu(false);
+            setNotesMenu(false);
         }
 
     }
@@ -42,7 +47,12 @@ const Head = () =>{
                     </div>
                     
                     <div className="justify-items-end" ref={menuRef}>
-                        <CiSettings className='text-amber-50 cursor-pointer hover:text-amber-200' onClick={()=>setSettingsMenu(!settingsMenu)} size={25}/>
+                        <div className="flex items-center gap-3">
+                            <MdOutlineSpeakerNotes className='text-amber-50 cursor-pointer hover:text-amber-200' onClick={()=>{setNotesMenu(!notesMenu);setSettingsMenu(false);}} size={23}/>
+                            <CiSettings className='text-amber-50 cursor-pointer hover:text-amber-200' onClick={()=>{setSettingsMenu(!settingsMenu);setNotesMenu(false);}} size={25}/>
+                        </div>
+
+                        <Notes isOpen={notesMenu}/>
 
                         <ul className={`bg-orange-200 absolute mt-2 rounded-b-sm ${settingsMenu?"block":"hidden"}`}>
                             <li className="py-1 px-4 cursor-pointer select-none border-b-1 border-b-orange-300 hover:bg-orange-300 flex justify-start items-center"><LuSettings2 size={20}/>&nbsp;&nbsp;Settings</li>
@@ -54,8 +64,7 @@ const Head = () =>{
                 </div>
             </div>
 
-            <SideBar setSideBarShow={setSideBarShow} sideBarShow={sideBarShow}/>
-            
+            <SideBar setSideBarShow={setSideBarShow} sideBarShow={sideBarShow}/>            
         </>
     )
 };
