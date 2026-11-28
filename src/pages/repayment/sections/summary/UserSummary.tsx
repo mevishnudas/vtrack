@@ -265,21 +265,23 @@ const UserSummary = ({userInfo,clearSelection}:UserSummaryProps) =>{
 
 
             <div>
-                <div className="flex justify-between border-b-1 border-b-gray-800 p-2">
-                    <h1 className="font-bold">Upcoming Payments</h1>
-                    <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 border-b-1 border-b-gray-800 p-2">
+                    <div className="col-span-1">
+                        <h1 className="font-bold">Upcoming Payments</h1>
+                    </div>
+                    <div className="col-span-1 flex justify-end">
                         <form className="flex gap-2" onSubmit={handleSubmit(onSubmit)}>
                             <input type="date" 
                                 {...register("start_date")} 
-                                className="border-1 border-slate-600 rounded-sm px-2 bg-slate-800 [&::-webkit-calendar-picker-indicator]:invert-[80%]"/>
+                                className="border-1 w-30 sm:w-40 border-slate-600 rounded-sm px-2 bg-slate-800 [&::-webkit-calendar-picker-indicator]:invert-[80%]"/>
                             <input type="date" 
                                 {...register("end_date")} 
-                                className="border-1 border-slate-600 rounded-sm px-2 bg-slate-800 [&::-webkit-calendar-picker-indicator]:invert-[80%]"/>
+                                className="border-1 w-30 sm:w-40 border-slate-600 rounded-sm px-2 bg-slate-800 [&::-webkit-calendar-picker-indicator]:invert-[80%]"/>
                             <button type="submit" className="bg-blue-700 active:bg-blue-900 disabled:bg-blue-900 text-amber-50 px-2 py-1 rounded-sm cursor-pointer"><IoIosFunnel/></button>
                         </form>
                     </div>
                 </div>
-                <div className="grid grid-cols-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2">
                     <div className="col-span-1 p-2 max-h-100 overflow-y-auto custom-overflow-track">
                         {upcomingPayments?.repayments&&(
 
@@ -303,7 +305,7 @@ const UserSummary = ({userInfo,clearSelection}:UserSummaryProps) =>{
                         )}
 
                         {upcomingPayments?.repayments?.length==0&&loadingUpcoming==false&&(
-                            <><p className="text-sm text-gray-600 text-center">No Data</p></>
+                            <><p className="text-sm text-gray-600 text-center">No Repayment Entries.</p></>
                         )}
                         {loadingUpcoming&&(
                             <p className="flex gap-1 justify-center items-center"><CgSpinnerTwoAlt size={20} className="animate-spin"/> Loading...</p>
@@ -332,7 +334,7 @@ const UserSummary = ({userInfo,clearSelection}:UserSummaryProps) =>{
                         )}
                         
                         {upcomingPayments?.emi_generated?.length==0&&upcomingPayments?.emi_not_generated?.length==0&&loadingUpcoming==false&&(
-                            <><p className="text-sm text-gray-600 text-center">No Data</p></>
+                            <><p className="text-sm text-gray-600 text-center">No EMI Entries.</p></>
                         )}
                         
                         {upcomingPayments?.emi_not_generated?.length>0&&(
