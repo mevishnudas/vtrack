@@ -23,7 +23,9 @@ const CreditUsage = ({ creditCardList, loading }: CreditUsageProps) => {
 
     const totalAmount = seriesData.reduce((sum, row) => sum + row.y, 0);
 
-    const options: Highcharts.Options = {
+    // Memoized so parent re-renders (e.g. payment status loading) don't call
+    // chart.update with a fresh options object and replay the animation.
+    const options = useMemo<Highcharts.Options>(() => ({
         chart: {
             type: "pie",
             backgroundColor: "none",
@@ -69,7 +71,7 @@ const CreditUsage = ({ creditCardList, loading }: CreditUsageProps) => {
                 data: seriesData,
             },
         ],
-    };
+    }), [seriesData, totalAmount]);
 
     return (
         <div className="bg-slate-900 rounded-sm border-1 border-slate-700">
