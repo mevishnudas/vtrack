@@ -37,8 +37,8 @@ const Login = () =>{
                 </div>
 
                 {/* Form side */}
-                <div className="lg:col-span-2 flex items-center justify-center px-4 py-10 sm:px-8">
-                    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/60 p-8 shadow-2xl backdrop-blur-xl">
+                <div className="lg:col-span-2 flex items-center justify-center px-4 py-10 sm:px-8 max-sm:p-0">
+                    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/60 p-8 shadow-2xl backdrop-blur-xl max-sm:max-w-none max-sm:min-h-screen max-sm:flex max-sm:flex-col max-sm:justify-center max-sm:rounded-none max-sm:border-0 max-sm:px-6 max-sm:shadow-none">
 
                         <div className="mb-8 text-center">
                             <img src={`${import.meta.env.VITE_BASE}/assets/images/vtrack.png`} alt="Vtrack" className="mx-auto mb-4 h-20 w-20 object-contain" />
