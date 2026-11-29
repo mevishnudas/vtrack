@@ -4,6 +4,7 @@ import SimpleModel from "../../../../components/modal/SimpleModel";
 import Select from 'react-select'
 import {SimpleTextArea} from "../../../../components/formElements/SimpleInputs";
 import { ImSpinner2 } from "react-icons/im";
+import { FiChevronDown, FiCheck } from "react-icons/fi";
 
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
@@ -28,6 +29,12 @@ const addExpenseSchema = yup
   })
 .required();
 
+const splitOptions = [
+    {key:"equally", title:"Split equally", subtitle:"Paid by you, split equally", dot:"bg-sky-400", text:"text-sky-300", border:"border-sky-500/60", bg:"bg-sky-500/10"},
+    {key:"ows_you", title:"Owes you", subtitle:"They owe you the full amount", dot:"bg-emerald-400", text:"text-emerald-300", border:"border-emerald-500/60", bg:"bg-emerald-500/10"},
+    {key:"you_ows", title:"You owe", subtitle:"You owe them the full amount", dot:"bg-rose-400", text:"text-rose-300", border:"border-rose-500/60", bg:"bg-rose-500/10"},
+];
+
 const AddExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:AddExpenseProps) =>{
    const [splitOptionShow,setSplitOptionShow] = useState(false);
    const [splitMethod,setSplitMethod] = useState("equally");
@@ -49,20 +56,18 @@ const AddExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:AddExpen
    };
    const SplitType = ({splitMethod}:SplitTypeProps) =>{
 
-        switch (splitMethod) {
-            case 'ows_you':
-                return <p className="text-center text-green-400 font-bold border-2 border-green-400 py-1 px-2 cursor-pointer">Ows you</p>;
-                break;
+        const opt = splitOptions.find(o => o.key === splitMethod) ?? splitOptions[0];
 
-            case 'you_ows':
-                return <p className="text-center text-red-400 font-bold border-2 border-red-400 py-1 px-2 cursor-pointer">You owe</p>;
-                break;
-
-            default:
-                 return <p className="text-center text-white font-bold border-2 border-slate-600 py-1 cursor-pointer"> Paid by you and split equally</p>;
-                break;
-        }
-       
+        return (
+            <div className={`flex items-center gap-3 rounded-md border px-3 py-2 cursor-pointer transition-colors hover:bg-slate-700/60 ${opt.border} ${opt.bg}`}>
+                <span className={`h-2.5 w-2.5 rounded-full ${opt.dot}`}></span>
+                <div className="flex-1 min-w-0">
+                    <p className={`font-semibold text-sm ${opt.text}`}>{opt.title}</p>
+                    <p className="text-xs text-slate-400 truncate">{opt.subtitle}</p>
+                </div>
+                <FiChevronDown className="text-slate-400 shrink-0"/>
+            </div>
+        );
    }
 
    const selectSplitMethod = (method:string) =>{
@@ -123,7 +128,7 @@ const AddExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:AddExpen
                     <div className="bg-orange-600 text-gray-50 px-2 py-1 text-shadow-sm text-shadow-gray-600 rounded-t-sm">Add an expense</div>
                     <div className="flex gap-2 justify-center items-start">
 
-                        <div className="py-2 px-2 w-100 bg-slate-800 rounded-b-sm">
+                        <div className="py-2 px-2 w-[92vw] max-w-100 bg-slate-800 rounded-b-sm">
                             <form onSubmit={handleSubmit(onSubmit)}>
                                 <div>
                                     <label className="text-gray-300 text-sm">With you and</label>
@@ -169,8 +174,8 @@ const AddExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:AddExpen
                                     />
                                 </div>
 
-                                <div className="pt-5 flex justify-end gap-2">
-                                    <p className="text-red-400">{submittingError}</p>
+                                <div className="pt-5 flex justify-end items-center gap-2">
+                                    <p className="text-red-400 text-sm sm:text-base">{submittingError}</p>
                                     <button className="text-black bg-gray-300 px-2 py-1 rounded-sm w-20 cursor-pointer" onClick={()=>setOpenModel(false)} disabled={submitting}>Cancel</button>
                                     <button className="text-white bg-orange-600 disabled:bg-orange-800 px-2 py-1 rounded-sm w-20 flex gap-2 items-center justify-center cursor-pointer" type="submit" disabled={submitting}>
                                         {submitting?(<ImSpinner2  size={20} className="animate-spin"/>):(<>Save</>)}
@@ -180,11 +185,25 @@ const AddExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:AddExpen
                             </form>
 
                             <div className="relative">
-                                <div className={`bg-slate-800 px-2 py-2 rounded-sm transition-all duration-400 ease-in-out absolute bottom-58 w-full -z-1 ${splitOptionShow?("left-100 opacity-100"):("opacity-0 left-50")}`}>
+                                <div className={`bg-slate-950 border border-slate-600 shadow-xl shadow-black/60 px-3 py-3 rounded-md transition-all duration-400 ease-in-out absolute bottom-58 w-full sm:-z-1 max-sm:z-10 max-sm:left-0 max-sm:border ${splitOptionShow?("sm:left-100 opacity-100"):("opacity-0 sm:left-50 max-sm:pointer-events-none")}`}>
                                     <div>
-                                        <p className="text-center text-white font-bold border-2 border-slate-600 py-1 px-2 cursor-pointer" onClick={()=>selectSplitMethod("equally")}>Paid by you and split equally</p>
-                                        <p className="text-center mt-2 text-green-400 font-bold border-2 border-slate-600 py-1 px-2 cursor-pointer" onClick={()=>selectSplitMethod("ows_you")}>Ows you</p>
-                                        <p className="text-center mt-2 text-red-400 font-bold border-2 border-slate-600 py-1 px-2 cursor-pointer" onClick={()=>selectSplitMethod("you_ows")}>You owe</p>
+                                        <p className="text-xs uppercase tracking-wide text-slate-300 pb-2">Split type</p>
+                                        <div className="flex flex-col gap-2">
+                                            {splitOptions.map(opt=>(
+                                                <div
+                                                    key={opt.key}
+                                                    onClick={()=>selectSplitMethod(opt.key)}
+                                                    className={`flex items-center gap-3 rounded-md border px-3 py-2 cursor-pointer transition-colors hover:bg-slate-800 ${splitMethod===opt.key?`${opt.border} ${opt.bg}`:"border-slate-700 bg-slate-900"}`}
+                                                >
+                                                    <span className={`h-2.5 w-2.5 rounded-full ${opt.dot}`}></span>
+                                                    <div className="flex-1 min-w-0">
+                                                        <p className={`font-semibold text-sm ${opt.text}`}>{opt.title}</p>
+                                                        <p className="text-xs text-slate-300">{opt.subtitle}</p>
+                                                    </div>
+                                                    {splitMethod===opt.key&&(<FiCheck className={`shrink-0 ${opt.text}`}/>)}
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                             </div>

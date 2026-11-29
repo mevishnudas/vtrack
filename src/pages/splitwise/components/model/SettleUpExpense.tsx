@@ -101,13 +101,13 @@ const SettleUpExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:Set
                     <div className="bg-green-600 text-gray-50 px-2 py-1 text-shadow-sm text-shadow-gray-500 rounded-t-sm">Settle up</div>
                     <div className="flex gap-2 justify-center items-start">
 
-                        <div className="py-2 px-2 w-100 bg-slate-800 rounded-b-sm">
+                        <div className="py-2 px-2 w-[92vw] max-w-100 bg-slate-800 rounded-b-sm">
                             <form onSubmit={handleSubmit(onSubmit)}>
                                 <div>
                                     {/* <label className="text-gray-300 text-sm">Paid by</label> */}
                                     <div className="grid grid-cols-2 py-1 gap-1">
-                                        <div onClick={()=>changePayment("RECEIVED")} className={`col-span-1 px-2 text-white cursor-pointer ${paymentMode=="RECEIVED"&&("bg-green-600")} flex justify-center items-center`}><FaArrowDown/>&nbsp;&nbsp;Received</div>
-                                        <div onClick={()=>changePayment("PAID")} className={`col-span-1 px-2 text-white cursor-pointer ${paymentMode=="PAID"&&("bg-orange-600")}  flex justify-center items-center`}><FaArrowUp />&nbsp;&nbsp;Paid</div>
+                                        <div onClick={()=>changePayment("RECEIVED")} className={`col-span-1 px-2 py-1 text-white cursor-pointer ${paymentMode=="RECEIVED"&&("bg-green-600")} flex justify-center items-center`}><FaArrowDown/>&nbsp;&nbsp;Received</div>
+                                        <div onClick={()=>changePayment("PAID")} className={`col-span-1 px-2 py-1 text-white cursor-pointer ${paymentMode=="PAID"&&("bg-orange-600")}  flex justify-center items-center`}><FaArrowUp />&nbsp;&nbsp;Paid</div>
                                     </div>
 
                                     <Select 
@@ -142,8 +142,8 @@ const SettleUpExpense = ({openModel,setOpenModel,friends,refreshExpenseList}:Set
                                 </div>
                                 
 
-                                <div className="pt-5 flex justify-end gap-2">
-                                    <p className="text-red-400">{submittingError}</p>
+                                <div className="pt-5 flex justify-end items-center gap-2">
+                                    <p className="text-red-400 text-sm sm:text-base">{submittingError}</p>
                                     <button className="text-black bg-gray-300 px-2 py-1 rounded-sm w-20 cursor-pointer" onClick={()=>setOpenModel(false)} disabled={submitting}>Cancel</button>
                                     <button className="text-white bg-green-600 disabled:bg-green-800 px-2 py-1 rounded-sm w-20 flex gap-2 items-center justify-center cursor-pointer" type="submit" disabled={submitting}>
                                         {submitting?(<ImSpinner2  size={20} className="animate-spin"/>):(<>Save</>)}
