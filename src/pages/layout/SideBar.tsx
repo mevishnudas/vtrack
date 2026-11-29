@@ -1,4 +1,4 @@
-import { useNavigate  } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { MdDashboard } from "react-icons/md";
 import { SlCalender } from "react-icons/sl";
 import { useState } from "react";
@@ -13,7 +13,17 @@ type props ={
 const SideBar = ({setSideBarShow,sideBarShow}:props) =>{
     const navigate = useNavigate();
     const [openedMenu,setOpenMenu] = useState("");
-    const [activeMenu,setActiveMenu] = useState("");
+    const { pathname } = useLocation();
+
+    // Derived from the URL so it stays in sync with any navigation (sidebar, bottom nav, back button)
+    const activeMenu =
+        pathname === "/" ? "dash"
+        : pathname.startsWith("/splitwise") ? "splitwise"
+        : pathname.startsWith("/expenses") ? "expenses"
+        : pathname.startsWith("/credit-card") ? "creditcard"
+        : pathname.startsWith("/repayment") ? "repayment"
+        : pathname.startsWith("/settings") ? "settings"
+        : "";
 
     const closeSideBar = () =>{
         setSideBarShow(false);
@@ -22,7 +32,6 @@ const SideBar = ({setSideBarShow,sideBarShow}:props) =>{
     const navScreen = (page:string,name:string) =>{
         closeSideBar();
 
-        setActiveMenu(name);
         navigate(page);
     }
 
@@ -39,13 +48,13 @@ const SideBar = ({setSideBarShow,sideBarShow}:props) =>{
     const itemClass = (name:string) =>
         `group relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium cursor-pointer select-none transition-colors
          ${activeMenu===name
-            ?"bg-cyan-500/15 text-cyan-300"
+            ?"bg-amber-500/15 text-amber-400"
             :"text-slate-300 hover:bg-white/5 hover:text-white"}`;
 
     const activeBar = (name:string) =>
-        activeMenu===name && <span className="absolute -left-3 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r bg-cyan-400"></span>;
+        activeMenu===name && <span className="absolute -left-3 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r bg-amber-500"></span>;
 
-    const subItemClass = "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-400 cursor-pointer select-none transition-colors hover:bg-white/5 hover:text-white before:h-1.5 before:w-1.5 before:rounded-full before:bg-slate-600 hover:before:bg-cyan-400";
+    const subItemClass = "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-400 cursor-pointer select-none transition-colors hover:bg-white/5 hover:text-white before:h-1.5 before:w-1.5 before:rounded-full before:bg-slate-600 hover:before:bg-amber-500";
 
     const arrow = (menu:string) =>
         <MdKeyboardArrowRight size={18} className={`ml-auto transition-transform duration-300 ${openedMenu == menu?"rotate-90":""}`}/>;

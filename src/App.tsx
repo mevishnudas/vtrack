@@ -2,6 +2,7 @@ import { useEffect,useState } from 'react'
 import { Outlet } from "react-router-dom";
 import {fetchRequest} from "./services/Fetch";
 import Head from './pages/layout/Head';
+import Bottom from './pages/layout/Bottom';
 import { ToastContainer } from 'react-toastify';
 import { ImSpinner3 } from "react-icons/im";
 // import './App.css'
@@ -35,9 +36,10 @@ function App() {
       <>
         <main>
           <Head/>
-          <div className='pt-12'>
+          <div className='pt-12 max-md:pb-20'>
             <Outlet/>  
           </div>
+          <Bottom/>
         </main>
         <ToastContainer/>
       </>

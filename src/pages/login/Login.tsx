@@ -12,7 +12,7 @@ const Login = () =>{
         <div className="relative min-h-screen bg-[image:url('/assets/images/login-bg.webp')] bg-cover bg-center">
 
             {/* Overlay */}
-            <div className="absolute inset-0 bg-linear-to-br from-black/80 via-black/60 to-cyan-950/70"></div>
+            <div className="absolute inset-0 bg-linear-to-br from-black/80 via-black/60 to-amber-950/70"></div>
 
             <div className="relative grid grid-cols-1 lg:grid-cols-5 min-h-screen">
 
@@ -26,7 +26,7 @@ const Login = () =>{
                     <div className="max-w-lg">
                         <h2 className="text-5xl font-bold leading-tight">
                             Track every expense,<br />
-                            <span className="text-cyan-400">stay in control.</span>
+                            <span className="text-amber-500">stay in control.</span>
                         </h2>
                         <p className="mt-4 text-lg text-slate-300">
                             Your expenses, repayments and notes — all in one place.
@@ -48,7 +48,7 @@ const Login = () =>{
 
                         <Form/>
 
-                        <p className="mt-6 text-center text-sm text-slate-400 hover:text-cyan-400 cursor-pointer transition-colors">Forgot password?</p>
+                        <p className="mt-6 text-center text-sm text-slate-400 hover:text-amber-500 cursor-pointer transition-colors">Forgot password?</p>
 
                         {/* <Link to="/">Dash</Link> */}
                     </div>
