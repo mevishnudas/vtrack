@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SimpleInput } from "../../../components/formElements/SimpleInputs";
 import { IoCloseSharp } from "react-icons/io5";
+import RecentActivity from "./RecentActivity";
 type LeftSideBarProps = {
     friends:any[],
     setSelectedFriend:()=>void,
@@ -21,12 +22,12 @@ const LeftSideBar = ({friends,setSelectedFriend,searchUser,clearSearch,inputRef,
                     
                     <div className="">
                         <ul className="mb-2">
-                            <li className="px-2 py-1 text-white hover:bg-stone-300 hover:text-black cursor-pointer select-none" onClick={()=>setSelectedFriend([])}>Overview</li>
-                            <li className="px-2 py-1 text-white hover:bg-stone-300 hover:text-black cursor-pointer select-none">Recent Activity</li>
+                            <li className="px-2 py-1 text-white hover:bg-stone-300 hover:text-black cursor-pointer select-none" onClick={()=>{setSelectedFriend([]);setShowFriendList(true);}}>Overview</li>
+                            <li className={`px-2 py-1 ${!showFriendList?"bg-slate-700":""} text-white hover:bg-stone-300 hover:text-black cursor-pointer select-none`} onClick={()=>setShowFriendList(!showFriendList)}>Recent Activity</li>
                         </ul>
                     </div>
 
-                    <div className="w-80 px-1 py-3 border-t-1  border-t-slate-700">
+                    <div className={`w-80 px-1 py-3 border-t-1  border-t-slate-700 ${showFriendList?"":"hidden"}`}>
                         <SimpleInput 
                             customClassName="border-1 rounded-sm bg-slate-900 border-gray-600 text-sm w-full"
                             placeholder="Search"
@@ -48,7 +49,7 @@ const LeftSideBar = ({friends,setSelectedFriend,searchUser,clearSearch,inputRef,
                     <div>
                         <h1 className=" px-2 py-1 font-bold text-green-300 select-none" 
                             // onClick={()=>setShowFriendList(!showFriendList)}
-                        >Friends</h1>
+                        >{showFriendList?"Friends":"Recent Activity"}</h1>
                             
                             <div className="max-h-120 custom-overflow-track overflow-y-auto pr-2">
                                 {showFriendList&&(
@@ -69,6 +70,10 @@ const LeftSideBar = ({friends,setSelectedFriend,searchUser,clearSearch,inputRef,
                                             >{row.label}</li>    
                                         ))}
                                     </ul>
+                                )}
+
+                                {!showFriendList&&(
+                                    <RecentActivity loadFriendTransaction={loadFriendTransaction}/>
                                 )}
                             </div>
                     </div>

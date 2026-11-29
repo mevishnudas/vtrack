@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { fetchRequest } from "../../services/Fetch";
 import CreditCardBox from "./components/CreditCardBox";
 import CreditCardDetail from "./components/CreditCardDetails";
+import CreditUsage from "./components/CreditUsage";
 import { VscLoading } from "react-icons/vsc";
 
 const CreditCard = () =>{
@@ -93,14 +94,6 @@ const CreditCard = () =>{
 
     },[]);
 
-    const CreditUsage = () =>{
-        return(
-            <div className="bg-slate-900 rounded-sm border-1 border-slate-700">
-                <h1 className="text-center text-gray-300 font-bold pt-2">Credit Usage</h1>
-                <img src="/vtrack/assets/charts/pichart.png" alt="Credit Card usage" />
-            </div>
-        );
-    }
 
     return(
         <>  
@@ -140,7 +133,7 @@ const CreditCard = () =>{
                                     reSync={reSync}
                                 />
                             ):(
-                                <CreditUsage/>
+                                <CreditUsage creditCardList={creditCardList} loading={loading}/>
                             )}
                         </div>
                     </div>

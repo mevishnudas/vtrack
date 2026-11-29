@@ -5,27 +5,55 @@ import PageTitle from "../../utils/PageTitle";
 // import loginImage from "../../assets/images/login-bg.webp";
 
 const Login = () =>{
-    
-    return(
-        <> 
-        <PageTitle pageName="Login"/> 
-        <div className={` h-screen bg-[image:url('/assets/images/login-bg.webp')] bg-cover bg-center`}>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-3 h-full">
-                <div className="col-span-2 hidden sm:block"></div>
-                <div className="col-span-1">
 
-                    <div className="bg-linear-to-b #0000 to-red-800 backdrop-blur-md rounded-sm h-full flex items-center justify-center">
-                        <div className="w-full p-5">
-                            <h1 className="font-bold pb-2 text-white text-center text-4xl uppercase">Vtrack</h1>
-                            <h1 className="font-bold text-white">Sign In</h1>
-                            <Form/>
-                            <p className="text-white py-1">Forgot password ?</p>
-                        </div>
-                        {/* <Link to="/">Dash</Link> */}
+    return(
+        <>
+        <PageTitle pageName="Login"/>
+        <div className="relative min-h-screen bg-[image:url('/assets/images/login-bg.webp')] bg-cover bg-center">
+
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-linear-to-br from-black/80 via-black/60 to-cyan-950/70"></div>
+
+            <div className="relative grid grid-cols-1 lg:grid-cols-5 min-h-screen">
+
+                {/* Brand side */}
+                <div className="hidden lg:flex lg:col-span-3 flex-col justify-between p-12 text-white">
+                    <div className="flex items-center gap-3">
+                        <img src={`${import.meta.env.VITE_BASE}/assets/images/vtrack.png`} alt="Vtrack" className="h-14 w-14 object-contain" />
+                        <span className="text-3xl font-bold tracking-widest uppercase">Vtrack</span>
                     </div>
 
+                    <div className="max-w-lg">
+                        <h2 className="text-5xl font-bold leading-tight">
+                            Track every expense,<br />
+                            <span className="text-cyan-400">stay in control.</span>
+                        </h2>
+                        <p className="mt-4 text-lg text-slate-300">
+                            Your expenses, repayments and notes — all in one place.
+                        </p>
+                    </div>
+
+                    <p className="text-sm text-slate-400">© {new Date().getFullYear()} Vtrack</p>
                 </div>
+
+                {/* Form side */}
+                <div className="lg:col-span-2 flex items-center justify-center px-4 py-10 sm:px-8">
+                    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/60 p-8 shadow-2xl backdrop-blur-xl">
+
+                        <div className="mb-8 text-center">
+                            <img src={`${import.meta.env.VITE_BASE}/assets/images/vtrack.png`} alt="Vtrack" className="mx-auto mb-4 h-20 w-20 object-contain" />
+                            <h1 className="text-3xl font-bold text-white">Welcome back</h1>
+                            <p className="mt-1 text-sm text-slate-400">Sign in to your Vtrack account</p>
+                        </div>
+
+                        <Form/>
+
+                        <p className="mt-6 text-center text-sm text-slate-400 hover:text-cyan-400 cursor-pointer transition-colors">Forgot password?</p>
+
+                        {/* <Link to="/">Dash</Link> */}
+                    </div>
+                </div>
+
             </div>
 
         </div>
