@@ -1,5 +1,5 @@
 import { useEffect,useState } from 'react'
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import {fetchRequest} from "./services/Fetch";
 import Head from './pages/layout/Head';
 import Bottom from './pages/layout/Bottom';
@@ -9,6 +9,12 @@ import { ImSpinner3 } from "react-icons/im";
 
 function App() {
   const [authorized,setAuthorized] = useState(false);
+  const { pathname } = useLocation();
+
+  // Reset scroll position when switching pages
+  useEffect(()=>{
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  },[pathname]);
 
   const tokenValidate = async () =>{
     let params = {
