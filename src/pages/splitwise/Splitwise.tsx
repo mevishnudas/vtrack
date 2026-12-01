@@ -5,6 +5,8 @@ import {fetchRequest} from "../../services/Fetch";
 
 import PageTitle from "../../utils/PageTitle";
 import { useState,useEffect,useRef } from "react";
+import { IoIosArrowBack } from "react-icons/io";
+import { IoClose, IoSearch } from "react-icons/io5";
 
 import AddExpense from "./components/model/AddExpense";
 import SettleUpExpense from "./components/model/SettleUpExpense";
@@ -30,6 +32,8 @@ const Splitwise = () =>{
 
     const [loadingExpenseSummary,setLoadingExpenseSummary] = useState(true);
 
+    const [showLeftMobile,setShowLeftMobile] = useState(false); // mobile only: friends/recent panel
+
     const [selectedFriend,setSelectedFriend] = useState([]);
     const [friendTransitions,setFriendTransitions] = useState([]);
     const [friendTransitionLoading,setFriendTransitionLoading] = useState(false);
@@ -40,6 +44,9 @@ const Splitwise = () =>{
         you_owe:0,
         total:0
     });
+
+    // mobile: a friend's detail panel is open (or loading)
+    const friendOpen = !!selectedFriend?.id || friendTransitionLoading;
 
     const loadFriends = async () =>{
         
@@ -192,24 +199,34 @@ const Splitwise = () =>{
         <>
             <PageTitle pageName="Splitwise"/>
 
-            <div className="p-2">
-                <h1 className="font-bold text-white">Splitwise</h1>
+            <div className="py-2 px-3 md:p-2">
+                <div className="flex items-center justify-between">
+                    <h1 className="font-bold text-white">Splitwise</h1>
+                    <button type="button"
+                        onClick={()=>setShowLeftMobile(!showLeftMobile)}
+                        aria-label={showLeftMobile?"Close search":"Search friends"}
+                        className="md:hidden text-white bg-transparent p-1.5 rounded-sm">
+                        {showLeftMobile?<IoClose size={20}/>:<IoSearch size={20}/>}
+                    </button>
+                </div>
 
-                <div className="grid md:grid-cols-4 text-white px-2 py-2 gap-2">
-                    <div className="col-span-1">
-                        <LeftSideBar 
-                            friends={friendFilteredList} 
-                            setSelectedFriend={setSelectedFriend}
+                <div className="grid grid-cols-1 md:grid-cols-4 text-white px-0 md:px-2 py-2 gap-2">
+                    {/* mobile: only visible when "Friends" is tapped */}
+                    <div className={`${showLeftMobile?"block":"hidden"} md:block col-span-1`}>
+                        <LeftSideBar
+                            friends={friendFilteredList}
+                            setSelectedFriend={(value:any)=>{setSelectedFriend(value);setShowLeftMobile(false);}}
 
                             searchUser={searchUser}
                             clearSearch={clearSearch}
                             inputRef={inputRef}
                             clearSearchResult={clearSearchResult}
-                            loadFriendTransaction={loadFriendTransaction}
+                            loadFriendTransaction={(args:any)=>{setShowLeftMobile(false);return loadFriendTransaction(args);}}
                         />
                     </div>
 
-                    <div className="md:col-span-2 border-l-1 border-l-gray-700 border-r border-r-gray-700">
+                    {/* mobile: hidden while friends list or a friend's detail is open */}
+                    <div className={`${showLeftMobile||friendOpen?"hidden":"block"} md:block md:col-span-2 md:border-l md:border-l-gray-700 md:border-r md:border-r-gray-700`}>
                         
                         <Owing 
                             addExpense={setAddExpenseModel}
@@ -228,8 +245,14 @@ const Splitwise = () =>{
                         
                     </div>
 
-                    <div className="md:col-span-1">
-                        <RightSideBar 
+                    {/* mobile: only visible once a friend is selected */}
+                    <div className={`${friendOpen&&!showLeftMobile?"block":"hidden"} md:block md:col-span-1`}>
+                        <button type="button"
+                            onClick={()=>setSelectedFriend([])}
+                            className="md:hidden mb-2 flex items-center gap-1 text-sm text-gray-200 bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-sm">
+                            <IoIosArrowBack size={16}/> Back
+                        </button>
+                        <RightSideBar
                             selectedFriend={selectedFriend}
                             friendTransitions={friendTransitions}
                             friendTransitionLoading={friendTransitionLoading}

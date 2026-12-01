@@ -12,6 +12,8 @@ type ExpenseListProps = {
 
 const ExpenseList = ({expenseListOwsYou,expenseListYouOws,loadFriendTransaction,selectedFriend,loadingExpenseSummary}:ExpenseListProps) =>{
 
+    const [tab,setTab] = useState<"owe"|"owed">("owed"); // mobile only
+
     type FriendBriefProps = {
         info:any,
         you_owe:boolean,
@@ -52,9 +54,21 @@ const ExpenseList = ({expenseListOwsYou,expenseListYouOws,loadFriendTransaction,
 
     return(
         <>
-        <div className="grid grid-cols-2 gap-2 p-2">
-                <div className="col-span-1 text-white border-r-1 border-r-gray-400 ">
-                    <h1 className="uppercase text-sm">You owe</h1>
+        {/* mobile: show one list at a time */}
+        <div className="md:hidden flex gap-1 px-0 pt-2">
+            <button type="button" onClick={()=>setTab("owe")}
+                className={`flex-1 py-1.5 rounded-sm text-sm uppercase ${tab=="owe"?"bg-red-400/20 text-red-300 border border-red-400":"bg-slate-800 text-gray-300 border border-transparent"}`}>
+                You owe ({expenseListYouOws.length})
+            </button>
+            <button type="button" onClick={()=>setTab("owed")}
+                className={`flex-1 py-1.5 rounded-sm text-sm uppercase ${tab=="owed"?"bg-green-400/20 text-green-300 border border-green-400":"bg-slate-800 text-gray-300 border border-transparent"}`}>
+                You are owed ({expenseListOwsYou.length})
+            </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 px-0 py-2 md:p-2">
+                <div className={`${tab=="owe"?"block":"hidden"} md:block col-span-1 text-white md:border-r-1 md:border-r-gray-400`}>
+                    <h1 className="hidden md:block uppercase text-sm">You owe</h1>
 
                     <div className="pt-2 grid gap-1 max-h-120 overflow-y-auto custom-overflow-track pr-2">
                         {loadingExpenseSummary&&(
@@ -84,8 +98,8 @@ const ExpenseList = ({expenseListOwsYou,expenseListYouOws,loadFriendTransaction,
                     </div>
 
                 </div>
-                <div className="col-span-1 text-white">
-                    <h1 className="uppercase text-end text-sm">You are owed</h1>
+                <div className={`${tab=="owed"?"block":"hidden"} md:block col-span-1 text-white`}>
+                    <h1 className="hidden md:block uppercase text-end text-sm">You are owed</h1>
 
                     <div className="pt-2 grid gap-1 max-h-120 overflow-y-auto custom-overflow-track pr-2">
                         {loadingExpenseSummary&&(

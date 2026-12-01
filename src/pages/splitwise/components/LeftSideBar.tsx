@@ -27,7 +27,7 @@ const LeftSideBar = ({friends,setSelectedFriend,searchUser,clearSearch,inputRef,
                         </ul>
                     </div>
 
-                    <div className={`w-80 px-1 py-3 border-t-1  border-t-slate-700 ${showFriendList?"":"hidden"}`}>
+                    <div className={`w-full md:w-80 px-1 py-3 border-t-1  border-t-slate-700 ${showFriendList?"":"hidden"}`}>
                         <SimpleInput 
                             customClassName="border-1 rounded-sm bg-slate-900 border-gray-600 text-sm w-full"
                             placeholder="Search"

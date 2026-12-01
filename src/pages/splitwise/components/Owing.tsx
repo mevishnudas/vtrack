@@ -9,7 +9,7 @@ type OwingProps = {
 const Owing = ({addExpense,expenseSummary,settleUpExpenseModel}:OwingProps) =>{
     return(
         <>
-            <div className="grid grid-cols-3 px-2">
+            <div className="grid grid-cols-3 px-0 md:px-2">
 
                 <div className="col-span-3">
                     <TitleHead title="Overview" addExpense={addExpense} settleUpExpenseModel={settleUpExpenseModel}/>
