@@ -43,7 +43,7 @@ function App() {
         <main>
           <Head/>
           <div className='pt-12 max-md:pb-20'>
-            <Outlet/>  
+            <Outlet/>
           </div>
           <Bottom/>
         </main>
