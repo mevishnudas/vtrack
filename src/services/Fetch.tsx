@@ -119,6 +119,24 @@ const fetchRequest = async (params:parameters02) =>{
 }
 
 const reLogin = async () =>{
+    // Fire-and-forget logout call; don't wait for the response.
+    // Uses plain fetch (not fetchRequest) to avoid recursing into reLogin on 403.
+    try {
+        const userData = await getUserData();
+        if(userData?.token){
+            fetch(`${import.meta.env.VITE_BASE_URL}logout`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer "+userData.token,
+                },
+                keepalive: true, // lets the request survive the page redirect below
+            }).catch(() => {});
+        }
+    } catch {
+        // ignore – logout must never block the redirect
+    }
+
     await deleteUserData();
     window.location.replace(`${import.meta.env.VITE_BASE}/login`);
 }
